@@ -96,11 +96,17 @@
       margin: 0 -3.5rem 2.5rem;
     }
 
-    .btn-cv {
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .btn-cv, .btn-transcript {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.6rem;
-      background: linear-gradient(135deg, #7c6af7 0%, #a78bfa 100%);
       color: #fff;
       font-family: inherit;
       font-size: 0.95rem;
@@ -109,20 +115,31 @@
       padding: 0.85rem 2rem;
       border-radius: 12px;
       transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-cv {
+      background: linear-gradient(135deg, #7c6af7 0%, #a78bfa 100%);
       box-shadow: 0 4px 20px var(--accent-glow);
     }
 
-    .btn-cv:hover {
+    .btn-transcript {
+      background: linear-gradient(135deg, #2d7af7 0%, #60a5fa 100%);
+      box-shadow: 0 4px 20px rgba(45,122,247,0.25);
+    }
+
+    .btn-cv:hover, .btn-transcript:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(124,106,247,0.4);
       opacity: 0.92;
     }
 
-    .btn-cv:active {
+    .btn-cv:hover  { box-shadow: 0 8px 30px rgba(124,106,247,0.4); }
+    .btn-transcript:hover { box-shadow: 0 8px 30px rgba(45,122,247,0.4); }
+
+    .btn-cv:active, .btn-transcript:active {
       transform: translateY(0);
     }
 
-    .btn-cv svg {
+    .btn-cv svg, .btn-transcript svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
@@ -159,16 +176,28 @@
 
     <div class="divider"></div>
 
-    <a id="cv-download-btn" href="CV_Sarthak.pdf" target="_blank" rel="noopener" class="btn-cv">
-      <!-- download icon -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      View / Download CV
-    </a>
+    <div class="btn-group">
+      <a id="cv-download-btn" href="CV_Sarthak.pdf" target="_blank" rel="noopener" class="btn-cv">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        View / Download CV
+      </a>
+      <a id="transcript-download-btn" href="Transcript_Sarthak.pdf" target="_blank" rel="noopener" class="btn-transcript">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        View / Download Transcript
+      </a>
+    </div>
 
     <div class="links">
       <a id="github-link" href="https://github.com/sarthak1682" target="_blank" rel="noopener">GitHub</a>
